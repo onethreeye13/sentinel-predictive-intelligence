@@ -1,0 +1,41 @@
+name: Scientific and interface checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      benchmark:
+        description: Download NASA data and reproduce FD001 on CPU
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: |
+          pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - run: cd web && npm ci && npm test && npm run build
+      - run: python -m pytest -q -m 'not integration'
+      - if: inputs.benchmark
+        run: |
+          python -m sentinel.train
+          python -m sentinel.evaluate
+          python -m pytest -q -m integration
