@@ -94,14 +94,14 @@ export const sd = (a: number[]) => {
 export const risk = (v: number) =>
   v <= 30 ? "Priority" : v <= 60 ? "Watch" : "Stable";
 export const c = [
-  "#aa91ff",
-  "#54d8c3",
-  "#fdb86c",
-  "#73afff",
-  "#ff819a",
-  "#cc9bff",
-  "#68e098",
-  "#e0dc91",
+  "#165bea",
+  "#008472",
+  "#c27412",
+  "#2073b5",
+  "#e44b21",
+  "#7948ba",
+  "#447a23",
+  "#956700",
 ];
 export const colors: Record<string, string> = {
   Stable: c[1],

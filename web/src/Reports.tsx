@@ -55,14 +55,14 @@ function report() {
       (k) =>
         "<div>" +
         k +
-        '<div style="background:#7451d1;height:13px;width:' +
+        '<div style="background:#195be0;height:13px;width:' +
         Math.min(100, meta.models[k].test.rmse * 2) +
         '%"></div></div>',
     )
     .join("");
   download(
     "Sentinel-research.html",
-    `<!doctype html><meta charset="utf-8"><title>Sentinel research report</title><style>body{font:16px/1.6 system-ui;max-width:950px;margin:4vw auto;color:#252344;padding:25px}td,th{border-bottom:1px solid #ddd;text-align:right;padding:7px}pre{background:#f5f3ff;padding:20px}h2{color:#6447be}tr{break-inside:avoid}</style>
+    `<!doctype html><meta charset="utf-8"><title>Sentinel research report</title><style>body{font:16px/1.6 system-ui;max-width:950px;margin:4vw auto;color:#252344;padding:25px}td,th{border-bottom:1px solid #ddd;text-align:right;padding:7px}pre{background:#eef5fc;padding:20px}h2{color:#1645ac}tr{break-inside:avoid}</style>
  <h1>Sentinel · ${meta.config.subset}</h1>
  <p>Simulated turbofan trajectories from <a href="${doi}">NASA PCoE</a>, selected and transformed under CC BY 4.0. Research only. No operational use.</p>
  <h2>Protocol</h2><p>Fit / validation / calibration engines are disjoint. Channel selection, operating-regime normalization and PCA are fit on the fitting subset. Trailing windows use first-value padding during warm-up. Training targets cap at ${meta.config.cap} cycles. Mean, Ridge, forest, boosting and MLP use window statistics. LSTM, GRU and CNN consume ordered readings. Selection uses validation RMSE, with final evaluation on the uncapped official endpoints.</p>
@@ -70,7 +70,7 @@ function report() {
  <h2>Validation traces · RMSE by epoch</h2><svg width="100%" viewBox="0 0 600 190">${keys
    .filter((k) => meta.models[k].history.length)
    .map((k, j) => {
-     const color = ["#5846ca", "#058578", "#d18d23", "#cd3860"][j];
+     const color = ["#185adb", "#058578", "#d18d23", "#cd3860"][j];
      return (
        '<text x="' +
        (18 + 138 * j) +

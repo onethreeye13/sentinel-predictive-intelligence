@@ -31,7 +31,7 @@ function Decision({ net, epoch }: { net: Network; epoch: number }) {
             ),
           );
           ctx.fillStyle =
-            "rgb(" + [28 + 94 * p, 117 - 50 * p, 123 + 94 * p].join(",") + ")";
+            "rgb(" + [18 + 21 * p, 120 - 64 * p, 123 + 94 * p].join(",") + ")";
           ctx.fillRect(i, j, 5, 5);
         }
     } else {
@@ -45,7 +45,7 @@ function Decision({ net, epoch }: { net: Network; epoch: number }) {
       ctx.stroke();
     }
     net.points.forEach(({ x, y, t, test }, i) => {
-      ctx.fillStyle = net.binary ? (t ? "#d8c7ff" : "#74ffe4") : "#b6a2ff";
+      ctx.fillStyle = net.binary ? (t ? "#9bcaff" : "#74ffe4") : "#ffb072";
       ctx.beginPath();
       ctx.arc(
         net.binary ? pos(x) : (i * n) / net.points.length,
@@ -120,7 +120,7 @@ function Architecture({
               cx={X(i)}
               cy={Y(i, j)}
               r={d > 12 ? 3.7 : 5.5}
-              fill={i === selected + 1 ? c[0] : "#282442"}
+              fill={i === selected + 1 ? c[0] : "#eef5ff"}
               stroke={i === 0 ? c[1] : c[0]}
             />
           ))}
@@ -396,7 +396,7 @@ export function Lab({ local }: { local: boolean }) {
                 <Architecture net={net} selected={index} select={I} />
                 <Note>
                   {net.layers.reduce((t, l) => t + l.w.length, 0)} parameters ·
-                  purple positive, teal negative
+                  blue positive, teal negative
                 </Note>
               </div>
               <div>

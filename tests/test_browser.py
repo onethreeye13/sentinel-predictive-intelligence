@@ -40,7 +40,7 @@ def btn(p, name):
 
 
 def nav(p, name):
-    p.locator("nav").get_by_text(name, exact=True).click()
+    p.locator("nav").get_by_role("button", name=name, exact=True).click()
 
 
 def test_replay(page):

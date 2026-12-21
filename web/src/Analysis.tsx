@@ -63,8 +63,8 @@ function Heat({
                   style={{
                     background: Number.isFinite(v)
                       ? "rgba(" +
-                        (v >= 0 ? "139,112,245," : "33,188,166,") +
-                        Math.abs(v) / max +
+                        (v >= 0 ? "60,129,255," : "30,176,161,") +
+                        (0.48 * Math.abs(v)) / max +
                         ")"
                       : "",
                   }}
@@ -214,8 +214,8 @@ export function Sensors(props: Context) {
           labels={sensors}
         />
         <Note>
-          Purple means positive association, teal negative. A constant signal
-          has undefined correlation. Predictive relevance and physical causes
+          Blue means positive association, teal negative. A constant signal has
+          undefined correlation. Predictive relevance and physical causes
           require separate evidence.
         </Note>
       </Panel>
@@ -375,7 +375,7 @@ export function Explain(props: Context) {
           <Bars vals={u.occlusion} />
           <Note>
             Prediction minus prediction after replacing the entire channel by
-            its training mean. Purple raises the estimate, teal lowers it. Units
+            its training mean. Blue raises the estimate, teal lowers it. Units
             are cycles.
           </Note>
         </Panel>

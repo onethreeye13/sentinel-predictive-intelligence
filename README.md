@@ -8,6 +8,12 @@
 
 Sentinel uses NASA C-MAPSS **simulations**. No live telemetry is connected. All maintenance estimates are hypothetical. This is research software with no aviation safety certification.
 
+## Optical interface
+
+The light interface separates navigation and measurements from the decorative optical field. A procedural canvas renders vertical ribbed acrylic on Fleet overview, a diffusion grid on Synapse Lab and horizontal louvers on RUL prediction. The optical pattern encodes no sensor data. The chart, engine readings and training curves remain independent of this visual layer.
+
+![RUL prediction with horizontal louvered refraction](docs/prediction.png)
+
 ## Start with a question
 
 - **How soon does an estimate change?** Open ENG-024, replay its 186 observations and switch models. The chart reveals only the selected prefix. Fleet counts and registry rows always summarize final snapshots. RUL prediction shows retrospective truth separately.
@@ -137,7 +143,7 @@ docker run --rm -v sentinel-data:/app/data -v sentinel-runs:/app/runs sentinel p
 docker run --rm -p 127.0.0.1:8000:8000 -v sentinel-runs:/app/runs sentinel
 ```
 
-For [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), select GitHub Actions under Settings → Pages. Manually run **Publish the portable demo**. Only the contents of `web/dist` are deployed. CI excludes data-dependent integration tests by default. Its optional benchmark input runs the full FD001 pipeline.
+For [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), select GitHub Actions under Settings → Pages. Changes to the web client on main deploy automatically. You can also run **Publish the portable demo** manually. Only the contents of `web/dist` are deployed. CI excludes data-dependent integration tests by default. Its optional benchmark input runs the full FD001 pipeline.
 
 ## Verification and next steps
 

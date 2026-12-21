@@ -1,5 +1,9 @@
 name: Publish the portable demo
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/pages.yml']
 permissions:
   contents: read
   pages: write

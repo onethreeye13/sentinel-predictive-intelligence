@@ -236,7 +236,7 @@ export function Chart({
               x2={r}
               y1={14 + ((bottom - 14) * i) / 4}
               y2={14 + ((bottom - 14) * i) / 4}
-              stroke="#323647"
+              stroke="#ced6dd"
               strokeDasharray="3 4"
             />
             <text
@@ -291,7 +291,7 @@ export function Chart({
                 cx={x(values.length - 1)}
                 cy={y(values[values.length - 1])}
                 r="4"
-                stroke="#141523"
+                stroke="#ffffff"
                 strokeWidth="1.5"
                 fill={color || c[i]}
               />
@@ -358,7 +358,7 @@ export function Scatter({
         <g key={i}>
           <path
             d={`M42 ${200 - 180 * i}h372M${42 + 372 * i} 20v180`}
-            stroke="#2a3043"
+            stroke="#d8dfe7"
           />
           <text x={42 + 372 * i} y="221" textAnchor="middle">
             {num(x0 + i * (x1 - x0))}
@@ -374,7 +374,7 @@ export function Scatter({
       {path && (
         <polyline
           fill="none"
-          stroke="#8a80d2"
+          stroke="#6184ba"
           opacity=".6"
           points={pairs.map(([a, b]) => [X(a), Y(b)].join(",")).join(" ")}
         />

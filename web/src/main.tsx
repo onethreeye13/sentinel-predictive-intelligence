@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { Refraction } from "./Refraction";
+import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   LayoutGrid,
@@ -12,11 +13,9 @@ import {
   FileChartColumn,
   Settings2,
   Database,
-  ChevronRight,
   BookOpen,
   Menu,
   Download,
-  PanelLeft,
   Box,
   ArrowUpRight,
   X,
@@ -80,15 +79,16 @@ const pages = [
 function Logo() {
   return (
     <div className="logo">
-      <svg width="34" height="36" viewBox="0 0 36 38">
-        <path
-          fill="#c3acff"
-          d="M18 1 34 10 27 14 18 9 9 14 25 23 18 27 2 18V10Z"
-        />
-        <path
-          fill="#916aff"
-          d="M18 37 2 28 9 24 18 29 27 24 11 15 18 11 34 20V28Z"
-        />
+      <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true">
+        {[3, 8, 13, 18, 23, 28, 33].map((x, i) => (
+          <path
+            key={x}
+            stroke="currentColor"
+            strokeWidth="3.5"
+            d={`M${x} ${[13, 7, 4, 2, 4, 7, 13][i]}v${[16, 22, 22, 20, 22, 22, 16][i]}`}
+            transform="rotate(18 19 17)"
+          />
+        ))}
       </svg>
       Sentinel
     </div>
@@ -106,7 +106,6 @@ function App() {
     [model, Model] = useState(initial),
     [unit, U] = useState(24),
     [open, O] = useState(false),
-    [compact, K] = useState(false),
     [help, H] = useState(false),
     [local, L] = useState(false),
     [saved, A] = useState("");
@@ -154,66 +153,26 @@ function App() {
     </div>
   );
   return (
-    <div
-      className={"app " + (compact ? "compact " : "") + (open ? "open" : "")}
-    >
+    <div className={"app " + (open ? "open" : "")}>
       {open && <div className="veil" onClick={() => O(false)} />}
-      <aside>
-        <Logo />
-        <nav aria-label="Workspace">
-          {pages.map(([name, , Icon], i) => (
-            <React.Fragment key={i}>
-              {[0, 4, 7].includes(i) && (
-                <div className="group">
-                  {i === 0
-                    ? "Monitoring"
-                    : i === 4
-                      ? "Intelligence"
-                      : "Workspace"}
-                </div>
-              )}
-              <button
-                className={"nav " + (page === i ? "active" : "")}
-                aria-current={page === i ? "page" : undefined}
-                title={name}
-                onClick={() => go(i)}
-              >
-                <Icon size={18} />
-                <span>{name}</span>
-              </button>
-            </React.Fragment>
-          ))}
-        </nav>
-        <div className="asidefoot">
-          <div className="row">
-            <i className="glow" />
-            {local ? "Local research" : "Offline ready"}
-          </div>
-          <small>Sentinel &nbsp; v1.0.0</small>
-        </div>
-      </aside>
       <main>
         <header>
-          <div className="row crumb">
-            <button
-              aria-label="Toggle sidebar"
-              className="plain desktop"
-              onClick={() => K(!compact)}
-            >
-              <PanelLeft size={17} />
-            </button>
+          <div className="row">
             <button
               aria-label="Menu"
               className="plain mobile"
               onClick={() => O(true)}
             >
-              <Menu size={21} />
+              <Menu />
             </button>
-            <span>Workspace</span>
-            <ChevronRight size={13} />
-            <b>{title}</b>
+            <Logo />
+            <div className="byline">Predictive intelligence</div>
           </div>
           <div className="row">
+            <div className="asidefoot">
+              <i className="glow" />
+              {local ? "Local research" : "Offline ready"}
+            </div>
             <button className="plain dataset" onClick={() => go(8)}>
               <Database size={15} /> NASA C-MAPSS{" "}
               <strong>{meta.config.subset}</strong>
@@ -228,9 +187,23 @@ function App() {
             </button>
           </div>
         </header>
-        <div className="content">
+        <div className="hero">
+          <Refraction
+            mode={
+              [1, 3, 4, 7].includes(page) ? 1 : [2, 5, 6].includes(page) ? 2 : 0
+            }
+          />
           <div className="heading">
             <div>
+              <div className="eyebrow">
+                <span />{" "}
+                {page < 4
+                  ? "Monitoring"
+                  : page < 7
+                    ? "Intelligence"
+                    : "Workspace"}{" "}
+                &nbsp; / &nbsp; {String(page + 1).padStart(2, "0")}
+              </div>
               <h1>{title}</h1>
               <p>{desc}</p>
             </div>
@@ -244,6 +217,25 @@ function App() {
               )}
             </div>
           </div>
+        </div>
+        <aside>
+          <nav aria-label="Workspace">
+            {pages.map(([name, , Icon], i) => (
+              <button
+                key={i}
+                className={"nav " + (page === i ? "active" : "")}
+                aria-current={page === i ? "page" : undefined}
+                title={name}
+                aria-label={name}
+                onClick={() => go(i)}
+              >
+                <Icon />
+                <span>{name}</span>
+              </button>
+            ))}
+          </nav>
+        </aside>
+        <div className="content">
           {page === 0 ? (
             <Fleet {...ctx} />
           ) : page === 1 ? (
